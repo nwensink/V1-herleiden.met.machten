@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde Trainer - Formules Herleiden</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --warm-bg: #fff7ed; /* PapayaWhip/Creme variant */
+            --warm-card: #ffedd5; 
+            --warm-accent: #c2410c; 
+            --warm-text: #451a03;
+            --input-bg: #fed7aa;
+            --btn-shadow: #9a3412;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--warm-bg);
+            /* Geen wit: lichte textuur achtergrond */
+            background-image: radial-gradient(#f9731615 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: var(--warm-text);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .math-font {
+            font-family: 'Lora', serif;
+            font-style: italic;
+        }
+
+        .input-container {
+            position: relative;
+            width: 100%;
+            height: 90px;
+            background: var(--input-bg);
+            border-radius: 1.5rem;
+            border: 2px solid #fdba74;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #answer-input {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            padding: 0 1rem;
+            font-size: 2rem;
+            font-family: 'Lora', serif;
+            font-style: italic;
+            color: transparent; 
+            caret-color: var(--warm-text);
+            z-index: 2;
+            text-align: center;
+            letter-spacing: 0.02em;
+        }
+
+        #formatted-display {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-family: 'Lora', serif;
+            font-style: italic;
+            pointer-events: none;
+            white-space: pre;
+            z-index: 1;
+            text-align: center;
+            letter-spacing: 0.02em;
+        }
+
+        sup { 
+            line-height: 0;
+            font-size: 0.7em; 
+            vertical-align: 0.4em; 
+        }
+
+        .formula-display {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 0.2em;
+        }
+
+        .btn-warm {
+            background: #f97316;
+            color: #fff7ed;
+            box-shadow: 0 4px 0 var(--btn-shadow);
+            transition: all 0.1s;
+        }
+        .btn-warm:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 var(--btn-shadow);
+        }
+
+        .fade-in { animation: fadeIn 0.3s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #auto-next-loader {
+            height: 6px;
+            background: #10b981;
+            width: 0%;
+            transition: width 1.2s linear;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app" class="max-w-3xl w-full bg-[#ffedd5] border-2 border-[#fdba74] rounded-[3rem] p-8 md:p-12 shadow-2xl fade-in m-4">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-[#451a03] mb-2">Formules herleiden</h1>
+            <p class="text-[#9a3412] italic font-medium">Schrijf de formules steeds zo kort mogelijk.</p>
+            <div class="h-1.5 w-24 bg-[#f97316] mx-auto rounded-full mt-4"></div>
+        </header>
+
+        <div class="grid grid-cols-2 gap-4 mb-8">
+            <div class="bg-[#fed7aa] rounded-2xl p-4 border border-[#fdba74] flex items-center justify-center gap-3">
+                <span class="text-2xl">🎓</span>
+                <span class="font-bold text-[#451a03]">Score: <span id="score">0</span></span>
+            </div>
+            <div id="streak-box" class="bg-[#ffcc80] rounded-2xl p-4 border border-[#fb923c] flex items-center justify-center gap-3 opacity-0 transition-opacity">
+                <span class="text-2xl">🔥</span>
+                <span class="font-bold text-[#7c2d12]"><span id="streak">0</span> op rij!</span>
+            </div>
+        </div>
+
+        <div class="text-center mb-10 p-8 bg-[#fff7ed] rounded-[2.5rem] border-2 border-dashed border-[#fdba74]">
+            <div id="question-container" class="text-3xl md:text-4xl font-medium math-font text-[#451a03] formula-display">
+                <!-- Dynamically filled -->
+            </div>
+        </div>
+
+        <div class="space-y-4">
+            <div class="input-container">
+                <div id="formatted-display" class="math-font text-[#451a03]"></div>
+                <input type="text" id="answer-input" 
+                    placeholder="bijv. y = 5x"
+                    autocomplete="off"
+                    oninput="handleInput()">
+                
+                <button onclick="addPower()" class="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-[#ffedd5] border-2 border-[#fdba74] rounded-xl hover:bg-[#fed7aa] transition-colors flex items-center justify-center shadow-sm text-[#451a03] font-bold">
+                    <span class="math-font">xⁿ</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                <button id="check-btn" onclick="checkAnswer()" 
+                    class="md:col-span-2 btn-warm font-bold py-5 rounded-[1.5rem] text-xl">
+                    Controleer
+                </button>
+                <button id="skip-btn" onclick="nextQuestion()" 
+                    class="bg-[#fed7aa] hover:bg-[#fdba74] text-[#451a03] font-semibold py-5 rounded-[1.5rem] transition-colors">
+                    Overslaan
+                </button>
+                <button id="next-btn" onclick="nextQuestion()" 
+                    class="hidden bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-5 rounded-[1.5rem] transition-colors">
+                    Volgende
+                </button>
+            </div>
+        </div>
+
+        <div id="feedback" class="mt-6 text-center min-h-[90px] p-6 rounded-2xl hidden transition-all"></div>
+        <div class="mt-4 overflow-hidden rounded-full bg-orange-200">
+            <div id="auto-next-loader"></div>
+        </div>
+    </div>
+
+    <script>
+        const vars = ['a', 'b', 'p', 't', 'x', 'm', 'n', 'k', 'q', 'r'];
+        const targetVars = ['a', 'b', 'p', 't', 'm', 'n', 'k', 'q', 'r']; // No 'x' as target
+        const compliments = ["Top gedaan! 🌟", "Helemaal juist! ✨", "Je bent een ster! 🔥", "Wiskunde-wonder! 👑", "Keurig! ✅", "Lekker bezig! 🚀"];
+        
+        let score = 0;
+        let streak = 0;
+        let currentProblem = null;
+        let autoNextTimeout = null;
+
+        function fmtCoeff(n) {
+            if (n === 1) return "";
+            if (n === -1) return "-";
+            return n;
+        }
+
+        function handleInput() {
+            updateFormatting();
+            const raw = document.getElementById('answer-input').value;
+            const user = normalize(raw);
+            const correct = normalize(currentProblem.answer);
+            
+            if (user === correct && user !== "") {
+                checkAnswer();
+            }
+        }
+
+        function updateFormatting() {
+            const input = document.getElementById('answer-input');
+            const display = document.getElementById('formatted-display');
+            let val = input.value;
+            
+            let formatted = val.replace(/\^([a-z0-9]+)/g, '<sup>$1</sup>');
+            formatted = formatted.replace(/\^$/, '<span class="text-orange-400">^</span>');
+            
+            display.innerHTML = formatted;
+        }
+
+        function addPower() {
+            const input = document.getElementById('answer-input');
+            input.value += '^';
+            input.focus();
+            updateFormatting();
+        }
+
+        function generateProblem() {
+            const type = Math.floor(Math.random() * 4); 
+            const targetVar = targetVars[Math.floor(Math.random() * targetVars.length)];
+            let termVar;
+            do {
+                termVar = vars[Math.floor(Math.random() * vars.length)];
+            } while (termVar === targetVar);
+
+            let problem = { question: "", answer: "", hint: "", type: type, target: targetVar };
+
+            if (type === 0) { // Optellen/Aftrekken (3 tot 5 termen)
+                const terms = 3 + Math.floor(Math.random() * 3);
+                let currentVal = 0;
+                let qHtml = `<span>${targetVar}</span><span>=</span>`;
+                let ansCoeff = 0;
+                let linearCoeff = Math.floor(Math.random() * 5) + 2;
+
+                // We maken een mix van kwadraten en lineaire termen
+                const c1 = Math.floor(Math.random() * 8) + 2;
+                const c2 = Math.floor(Math.random() * 5) + 2;
+                const c3 = Math.floor(Math.random() * 4) + 1;
+                
+                problem.question = `<span>${targetVar}</span><span>=</span><span>${c1}${termVar}<sup>2</sup></span><span>+</span><span>${c2}${termVar}</span><span>-</span><span>${c3}${termVar}<sup>2</sup></span>`;
+                problem.answer = `${targetVar}=${fmtCoeff(c1-c3)}${termVar}^2+${c2}${termVar}`;
+                problem.hint = "Je kunt alleen termen met dezelfde macht bij elkaar optellen.";
+            } 
+            else if (type === 1) { // Puur vermenigvuldigen
+                const c1 = Math.floor(Math.random() * 4) + 2;
+                const c2 = Math.floor(Math.random() * 3) + 2;
+                const p1 = 2, p2 = 3;
+                problem.question = `<span>${targetVar}</span><span>=</span><span>${c1}${termVar}<sup>${p1}</sup></span><span>&sdot;</span><span>${c2}${termVar}<sup>${p2}</sup></span>`;
+                problem.answer = `${targetVar}=${c1*c2}${termVar}^${p1+p2}`;
+                problem.hint = "Bij vermenigvuldigen doe je de getallen keer elkaar en tel je de machten op.";
+            }
+            else if (type === 2) { // Gemengd (Rekenvolgorde)
+                const c1 = Math.floor(Math.random() * 3) + 2;
+                const c2 = Math.floor(Math.random() * 3) + 2;
+                const c3 = Math.floor(Math.random() * 5) + 1;
+                problem.question = `<span>${targetVar}</span><span>=</span><span>${c1}${termVar}</span><span>&sdot;</span><span>${c2}${termVar}</span><span>+</span><span>${c3}${termVar}<sup>2</sup></span>`;
+                problem.answer = `${targetVar}=${(c1*c2)+c3}${termVar}^2`;
+                problem.hint = "Let op de rekenvolgorde: eerst vermenigvuldigen, dan optellen.";
+            }
+            else { // Meer termen (5 stuks)
+                const c1 = 2, c2 = 3, c3 = 4;
+                problem.question = `<span>${targetVar}</span><span>=</span><span>${c1}${termVar}</span><span>&sdot;</span><span>${c2}${termVar}</span><span>+</span><span>${c3}${termVar}<sup>2</sup></span><span>-</span><span>${termVar}<sup>2</sup></span>`;
+                problem.answer = `${targetVar}=${(c1*c2)+c3-1}${termVar}^2`;
+                problem.hint = "Herleid de formule door eerst te vermenigvuldigen en daarna de gelijksoortige termen samen te voegen.";
+            }
+
+            return problem;
+        }
+
+        function normalize(str) {
+            return str.replace(/\s+/g, '').toLowerCase().replace('·', '*').replace('⋅', '*').replace(',', '.');
+        }
+
+        function checkAnswer() {
+            if (autoNextTimeout) return;
+
+            const raw = document.getElementById('answer-input').value;
+            const user = normalize(raw);
+            const correct = normalize(currentProblem.answer);
+            const feedbackEl = document.getElementById('feedback');
+            
+            if (user === "") return;
+            feedbackEl.classList.remove('hidden');
+
+            // 1. Check op prefix
+            if (!user.includes('=')) {
+                feedbackEl.innerHTML = `<p class="text-orange-900 font-bold">Vergeet het begin niet!</p><p class="text-sm">Schrijf de hele formule, dus: <code class="bg-orange-200 px-1 rounded">${currentProblem.target} = ...</code></p>`;
+                feedbackEl.className = "mt-6 text-center p-6 rounded-2xl bg-[#fed7aa] border-2 border-orange-300 fade-in";
+                return;
+            }
+
+            // 2. Check op coëfficiënt 1
+            const hasExtraOne = /(?<![0-9])1[a-z]/.test(user);
+            if (hasExtraOne) {
+                feedbackEl.innerHTML = `<p class="text-orange-900 font-bold">Bijna goed!</p><p class="text-sm">In de wiskunde schrijven we de coëfficiënt 1 niet op. Schrijf dus gewoon <code class="bg-orange-200 px-1 rounded">x</code> in plaats van <code class="bg-orange-200 px-1 rounded">1x</code>.</p>`;
+                feedbackEl.className = "mt-6 text-center p-6 rounded-2xl bg-orange-100 border-2 border-orange-300 fade-in";
+                return;
+            }
+
+            if (user === correct) {
+                score++; streak++;
+                updateStats();
+                
+                feedbackEl.innerHTML = `<p class="text-emerald-800 font-bold text-xl">${compliments[Math.floor(Math.random()*compliments.length)]}</p>`;
+                feedbackEl.className = "mt-6 text-center p-6 rounded-2xl bg-emerald-100 border-2 border-emerald-200 fade-in";
+                
+                document.getElementById('answer-input').disabled = true;
+                document.getElementById('auto-next-loader').style.width = "100%";
+
+                autoNextTimeout = setTimeout(() => {
+                    nextQuestion();
+                }, 1200);
+
+            } else {
+                streak = 0;
+                updateStats();
+
+                // Slimme feedback bepaling
+                let dynamicHint = currentProblem.hint;
+                const userExpression = user.split('=')[1] || "";
+                
+                // Als er nog een '+' of '-' in het antwoord staat terwijl dat niet hoort (bij types 1, 2, 3 waar 1 term uitkomt)
+                if (currentProblem.answer.split(/[+-]/).length === 1 && userExpression.split(/[+-]/).length > 1) {
+                    dynamicHint = "Je kunt de termen nog verder samenvoegen tot één term.";
+                } 
+                // Als er nog een '*' in staat
+                else if (userExpression.includes('*')) {
+                    dynamicHint = "Vergeet niet om eerst de vermenigvuldiging uit te rekenen.";
+                }
+
+                feedbackEl.innerHTML = `<p class="text-red-900 font-bold">Nog niet helemaal...</p><p class="text-sm text-stone-700">${dynamicHint}</p>`;
+                feedbackEl.className = "mt-6 text-center p-6 rounded-2xl bg-red-100 border-2 border-red-200 fade-in";
+                
+                const input = document.querySelector('.input-container');
+                input.animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}], {duration: 200});
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('score').innerText = score;
+            document.getElementById('streak').innerText = streak;
+            document.getElementById('streak-box').style.opacity = streak >= 3 ? "1" : "0";
+        }
+
+        function nextQuestion() {
+            clearTimeout(autoNextTimeout);
+            autoNextTimeout = null;
+
+            const feedbackEl = document.getElementById('feedback');
+            const input = document.getElementById('answer-input');
+            const loader = document.getElementById('auto-next-loader');
+            
+            feedbackEl.classList.add('hidden');
+            loader.style.width = "0%";
+            input.disabled = false;
+            input.value = "";
+            
+            currentProblem = generateProblem();
+            document.getElementById('question-container').innerHTML = currentProblem.question;
+            
+            updateFormatting();
+            input.focus();
+        }
+
+        document.getElementById('answer-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') checkAnswer();
+        });
+
+        window.onload = () => nextQuestion();
+    </script>
+</body>
+</html>
