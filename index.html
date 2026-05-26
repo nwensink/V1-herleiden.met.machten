@@ -3,24 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wiskunde Trainer - Formules Herleiden</title>
+    <title>Formules Herleiden</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --warm-bg: #fff7ed; /* PapayaWhip/Creme variant */
-            --warm-card: #ffedd5; 
-            --warm-accent: #c2410c; 
-            --warm-text: #451a03;
-            --input-bg: #fed7aa;
+            --warm-bg: #fffbf7; /* Zachte warme crème */
+            --warm-card: #ffeedb; /* Warme abrikoos/zacht oranje */
+            --warm-accent: #c2410c; /* Terracotta */
+            --warm-text: #4c1d05; /* Diep gebrand espressombruin */
+            --input-bg: #ffdcb5; /* Warme honingkleur */
             --btn-shadow: #9a3412;
         }
         
         body {
             font-family: 'Inter', sans-serif;
             background-color: var(--warm-bg);
-            /* Geen wit: lichte textuur achtergrond */
-            background-image: radial-gradient(#f9731615 1px, transparent 1px);
+            /* Geen puur wit: zachte warme achtergrondtextuur */
+            background-image: radial-gradient(#ea580c12 1.2px, transparent 1.2px);
             background-size: 24px 24px;
             color: var(--warm-text);
             margin: 0;
@@ -41,7 +41,7 @@
             height: 90px;
             background: var(--input-bg);
             border-radius: 1.5rem;
-            border: 2px solid #fdba74;
+            border: 2px solid #fb923c;
             overflow: hidden;
             display: flex;
             align-items: center;
@@ -56,7 +56,7 @@
             background: transparent;
             border: none;
             outline: none;
-            padding: 0 1rem;
+            padding: 0 4rem 0 1rem;
             font-size: 2rem;
             font-family: 'Lora', serif;
             font-style: italic;
@@ -87,20 +87,21 @@
 
         sup { 
             line-height: 0;
-            font-size: 0.7em; 
-            vertical-align: 0.4em; 
+            font-size: 0.75em; 
+            vertical-align: 0.45em; 
         }
 
         .formula-display {
             display: flex;
             align-items: baseline;
             justify-content: center;
-            gap: 0.2em;
+            gap: 0.25em;
+            flex-wrap: wrap;
         }
 
         .btn-warm {
-            background: #f97316;
-            color: #fff7ed;
+            background: #ea580c;
+            color: #fffbf7;
             box-shadow: 0 4px 0 var(--btn-shadow);
             transition: all 0.1s;
         }
@@ -126,39 +127,40 @@
 </head>
 <body>
 
-    <div id="app" class="max-w-3xl w-full bg-[#ffedd5] border-2 border-[#fdba74] rounded-[3rem] p-8 md:p-12 shadow-2xl fade-in m-4">
+    <div id="app" class="max-w-3xl w-full bg-[#ffeedb] border-2 border-[#fdba74] rounded-[3rem] p-8 md:p-12 shadow-2xl fade-in m-4">
         <header class="text-center mb-8">
-            <h1 class="text-4xl font-bold text-[#451a03] mb-2">Formules herleiden</h1>
-            <p class="text-[#9a3412] italic font-medium">Schrijf de formules steeds zo kort mogelijk.</p>
-            <div class="h-1.5 w-24 bg-[#f97316] mx-auto rounded-full mt-4"></div>
+            <h1 class="text-4xl font-bold text-[#4c1d05] mb-2">formules herleiden</h1>
+            <p class="text-[#9a3412] italic font-semibold text-lg">Schrijf de formules zo kort mogelijk.<BR>
+									Gebruik ^ voor "tot de macht".</p>
+            <div class="h-1.5 w-24 bg-[#ea580c] mx-auto rounded-full mt-4"></div>
         </header>
 
         <div class="grid grid-cols-2 gap-4 mb-8">
-            <div class="bg-[#fed7aa] rounded-2xl p-4 border border-[#fdba74] flex items-center justify-center gap-3">
+            <div class="bg-[#ffdcb5] rounded-2xl p-4 border border-[#fdba74] flex items-center justify-center gap-3">
                 <span class="text-2xl">🎓</span>
-                <span class="font-bold text-[#451a03]">Score: <span id="score">0</span></span>
+                <span class="font-bold text-[#4c1d05]">Score: <span id="score">0</span></span>
             </div>
-            <div id="streak-box" class="bg-[#ffcc80] rounded-2xl p-4 border border-[#fb923c] flex items-center justify-center gap-3 opacity-0 transition-opacity">
+            <div id="streak-box" class="bg-[#febb80] rounded-2xl p-4 border border-[#f97316] flex items-center justify-center gap-3 opacity-0 transition-opacity">
                 <span class="text-2xl">🔥</span>
                 <span class="font-bold text-[#7c2d12]"><span id="streak">0</span> op rij!</span>
             </div>
         </div>
 
-        <div class="text-center mb-10 p-8 bg-[#fff7ed] rounded-[2.5rem] border-2 border-dashed border-[#fdba74]">
-            <div id="question-container" class="text-3xl md:text-4xl font-medium math-font text-[#451a03] formula-display">
-                <!-- Dynamically filled -->
+        <div class="text-center mb-10 p-8 bg-[#fffbf7] rounded-[2.5rem] border-2 border-dashed border-[#fdba74]">
+            <div id="question-container" class="text-3xl md:text-4xl font-medium math-font text-[#4c1d05] formula-display">
+                <!-- Dynamisch gevuld -->
             </div>
         </div>
 
         <div class="space-y-4">
             <div class="input-container">
-                <div id="formatted-display" class="math-font text-[#451a03]"></div>
+                <div id="formatted-display" class="math-font text-[#4c1d05]"></div>
                 <input type="text" id="answer-input" 
                     placeholder="bijv. y = 5x"
                     autocomplete="off"
                     oninput="handleInput()">
                 
-                <button onclick="addPower()" class="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-[#ffedd5] border-2 border-[#fdba74] rounded-xl hover:bg-[#fed7aa] transition-colors flex items-center justify-center shadow-sm text-[#451a03] font-bold">
+                <button onclick="addPower()" class="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-[#ffeedb] border-2 border-[#fdba74] rounded-xl hover:bg-[#ffdcb5] transition-colors flex items-center justify-center shadow-sm text-[#4c1d05] font-bold">
                     <span class="math-font">xⁿ</span>
                 </button>
             </div>
@@ -166,11 +168,11 @@
             <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
                 <button id="check-btn" onclick="checkAnswer()" 
                     class="md:col-span-2 btn-warm font-bold py-5 rounded-[1.5rem] text-xl">
-                    Controleer
+                    controleer
                 </button>
                 <button id="skip-btn" onclick="nextQuestion()" 
-                    class="bg-[#fed7aa] hover:bg-[#fdba74] text-[#451a03] font-semibold py-5 rounded-[1.5rem] transition-colors">
-                    Overslaan
+                    class="bg-[#ffdcb5] hover:bg-[#fdba74] text-[#4c1d05] font-semibold py-5 rounded-[1.5rem] transition-colors">
+                    overslaan
                 </button>
                 <button id="next-btn" onclick="nextQuestion()" 
                     class="hidden bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-5 rounded-[1.5rem] transition-colors">
@@ -187,7 +189,7 @@
 
     <script>
         const vars = ['a', 'b', 'p', 't', 'x', 'm', 'n', 'k', 'q', 'r'];
-        const targetVars = ['a', 'b', 'p', 't', 'm', 'n', 'k', 'q', 'r']; // No 'x' as target
+        const targetVars = ['a', 'b', 'p', 't', 'm', 'n', 'k', 'q', 'r']; // Geen 'x' als startvariabele
         const compliments = ["Top gedaan! 🌟", "Helemaal juist! ✨", "Je bent een ster! 🔥", "Wiskunde-wonder! 👑", "Keurig! ✅", "Lekker bezig! 🚀"];
         
         let score = 0;
@@ -196,6 +198,13 @@
         let autoNextTimeout = null;
 
         function fmtCoeff(n) {
+            if (n === 1) return "";
+            if (n === -1) return "-";
+            return n;
+        }
+
+        // Helper om er zeker van te zijn dat we nooit "1" of "-1" tonen voor een variabele in de vraagstelling
+        function fmtQuestionCoeff(n) {
             if (n === 1) return "";
             if (n === -1) return "-";
             return n;
@@ -217,8 +226,8 @@
             const display = document.getElementById('formatted-display');
             let val = input.value;
             
-            let formatted = val.replace(/\^([a-z0-9]+)/g, '<sup>$1</sup>');
-            formatted = formatted.replace(/\^$/, '<span class="text-orange-400">^</span>');
+            let formatted = val.replace(/\^([a-z0-9\-]+)/g, '<sup>$1</sup>');
+            formatted = formatted.replace(/\^$/, '<span class="text-orange-500">^</span>');
             
             display.innerHTML = formatted;
         }
@@ -230,60 +239,436 @@
             updateFormatting();
         }
 
+        // Genereert een canonical string representatie van een polynoom (gesorteerd op aflopende macht)
+        function getCanonicalString(targetVar, termVar, coeffs) {
+            let terms = [];
+            let powers = Object.keys(coeffs).map(Number).sort((a, b) => b - a);
+            for (let power of powers) {
+                let val = coeffs[power];
+                if (val === 0) continue;
+                
+                let termStr = "";
+                if (val > 0) {
+                    termStr += "+";
+                } else {
+                    termStr += "-";
+                }
+                
+                let absVal = Math.abs(val);
+                if (power === 0) {
+                    termStr += absVal;
+                } else {
+                    if (absVal !== 1) {
+                        termStr += absVal;
+                    }
+                    termStr += termVar;
+                    if (power > 1) {
+                        termStr += "^" + power;
+                    }
+                }
+                terms.push(termStr);
+            }
+            
+            let rhs = terms.join("");
+            if (rhs.startsWith("+")) {
+                rhs = rhs.substring(1);
+            }
+            if (rhs === "") rhs = "0";
+            
+            return `${targetVar}=${rhs}`;
+        }
+
+        // Converteert een expressie (RHS) naar een coëfficiënten-map per macht
+        function getPolynomialCoefficients(expr, termVar) {
+            expr = expr.replace(/\s+/g, '').toLowerCase().replace('·', '*').replace('⋅', '*');
+            if (!expr) return null;
+            
+            let formatted = expr.replace(/-/g, '+-');
+            if (formatted.startsWith('+')) formatted = formatted.substring(1);
+            let rawTerms = formatted.split('+').filter(t => t !== "");
+            
+            let coeffs = {};
+            
+            for (let term of rawTerms) {
+                if (term === "") continue;
+                
+                let isConstant = !term.includes(termVar);
+                if (isConstant) {
+                    let val = parseFloat(term);
+                    if (isNaN(val)) return null; 
+                    coeffs[0] = (coeffs[0] || 0) + val;
+                } else {
+                    let power = 1;
+                    if (term.includes('^')) {
+                        let parts = term.split('^');
+                        power = parseInt(parts[1]);
+                        if (isNaN(power)) return null;
+                    }
+                    
+                    let coeffStr = term.split(termVar)[0];
+                    let val = 1;
+                    if (coeffStr === "-") val = -1;
+                    else if (coeffStr !== "") {
+                        val = parseFloat(coeffStr);
+                        if (isNaN(val)) return null;
+                    }
+                    coeffs[power] = (coeffs[power] || 0) + val;
+                }
+            }
+            return coeffs;
+        }
+
         function generateProblem() {
-            const type = Math.floor(Math.random() * 4); 
+            const rand = Math.random() * 100;
             const targetVar = targetVars[Math.floor(Math.random() * targetVars.length)];
             let termVar;
             do {
                 termVar = vars[Math.floor(Math.random() * vars.length)];
             } while (termVar === targetVar);
 
-            let problem = { question: "", answer: "", hint: "", type: type, target: targetVar };
+            let coeffs = {}; 
+            let qSpans = []; 
+            let problem = { 
+                type: "", 
+                question: "", 
+                answer: "", 
+                hint: "", 
+                target: targetVar, 
+                termVar: termVar,
+                partsMeta: {} // Slaat brongegevens op voor gerichte foutanalyse
+            };
 
-            if (type === 0) { // Optellen/Aftrekken (3 tot 5 termen)
-                const terms = 3 + Math.floor(Math.random() * 3);
-                let currentVal = 0;
-                let qHtml = `<span>${targetVar}</span><span>=</span>`;
-                let ansCoeff = 0;
-                let linearCoeff = Math.floor(Math.random() * 5) + 2;
+            qSpans.push(`<span>${targetVar}</span>`, `<span>=</span>`);
 
-                // We maken een mix van kwadraten en lineaire termen
-                const c1 = Math.floor(Math.random() * 8) + 2;
-                const c2 = Math.floor(Math.random() * 5) + 2;
-                const c3 = Math.floor(Math.random() * 4) + 1;
+            if (rand < 10) { 
+                // --- TYPE 0: Getallen met kwadraten (max 10% kans) ---
+                problem.type = "kwadraten_getallen";
+                let b1 = (Math.random() < 0.5 ? 1 : -1) * (Math.floor(Math.random() * 9) + 2); // 2 tot 10 of -10 tot -2
+                let b2 = (Math.random() < 0.5 ? 1 : -1) * (Math.floor(Math.random() * 9) + 2); // 2 tot 10 of -10 tot -2
+                let vCoeff = (Math.random() < 0.5 ? 1 : -1) * (Math.floor(Math.random() * 4) + 1); // -4 tot 4 (nooit 0)
                 
-                problem.question = `<span>${targetVar}</span><span>=</span><span>${c1}${termVar}<sup>2</sup></span><span>+</span><span>${c2}${termVar}</span><span>-</span><span>${c3}${termVar}<sup>2</sup></span>`;
-                problem.answer = `${targetVar}=${fmtCoeff(c1-c3)}${termVar}^2+${c2}${termVar}`;
-                problem.hint = "Je kunt alleen termen met dezelfde macht bij elkaar optellen.";
-            } 
-            else if (type === 1) { // Puur vermenigvuldigen
-                const c1 = Math.floor(Math.random() * 4) + 2;
-                const c2 = Math.floor(Math.random() * 3) + 2;
-                const p1 = 2, p2 = 3;
-                problem.question = `<span>${targetVar}</span><span>=</span><span>${c1}${termVar}<sup>${p1}</sup></span><span>&sdot;</span><span>${c2}${termVar}<sup>${p2}</sup></span>`;
-                problem.answer = `${targetVar}=${c1*c2}${termVar}^${p1+p2}`;
-                problem.hint = "Bij vermenigvuldigen doe je de getallen keer elkaar en tel je de machten op.";
+                // Term 1 (b1^2)
+                if (b1 < 0) {
+                    qSpans.push(`<span>-</span>`, `<span>${Math.abs(b1)}<sup>2</sup></span>`);
+                    coeffs[0] = -(b1 * b1);
+                } else {
+                    qSpans.push(`<span>${b1}<sup>2</sup></span>`);
+                    coeffs[0] = b1 * b1;
+                }
+
+                // Term 2 (variabele kwadraat)
+                if (vCoeff < 0) {
+                    qSpans.push(`<span>-</span>`, `<span>${fmtQuestionCoeff(Math.abs(vCoeff))}${termVar}<sup>2</sup></span>`);
+                } else {
+                    qSpans.push(`<span>+</span>`, `<span>${fmtQuestionCoeff(vCoeff)}${termVar}<sup>2</sup></span>`);
+                }
+                coeffs[2] = vCoeff;
+
+                // Term 3 (b2^2)
+                if (b2 < 0) {
+                    qSpans.push(`<span>-</span>`, `<span>${Math.abs(b2)}<sup>2</sup></span>`);
+                    coeffs[0] += -(b2 * b2);
+                } else {
+                    qSpans.push(`<span>+</span>`, `<span>${b2}<sup>2</sup></span>`);
+                    coeffs[0] += b2 * b2;
+                }
+
+                problem.partsMeta = { b1_val: b1 < 0 ? -(b1*b1) : (b1*b1), b2_val: b2 < 0 ? -(b2*b2) : (b2*b2), vCoeff: vCoeff };
+                problem.hint = "Bereken eerst de getallen met de kwadraten (let op: -6² = -36) en voeg daarna de losse getallen samen.";
             }
-            else if (type === 2) { // Gemengd (Rekenvolgorde)
-                const c1 = Math.floor(Math.random() * 3) + 2;
-                const c2 = Math.floor(Math.random() * 3) + 2;
-                const c3 = Math.floor(Math.random() * 5) + 1;
-                problem.question = `<span>${targetVar}</span><span>=</span><span>${c1}${termVar}</span><span>&sdot;</span><span>${c2}${termVar}</span><span>+</span><span>${c3}${termVar}<sup>2</sup></span>`;
-                problem.answer = `${targetVar}=${(c1*c2)+c3}${termVar}^2`;
-                problem.hint = "Let op de rekenvolgorde: eerst vermenigvuldigen, dan optellen.";
+            else if (rand < 25) {
+                // --- TYPE 1: Precies 1 term in het antwoord (max 25% van de gevallen, hier 15% kans) ---
+                if (Math.random() < 0.5) {
+                    problem.type = "pure_vermenigvuldiging";
+                    let c1 = Math.floor(Math.random() * 4) + 2;
+                    let c2 = Math.floor(Math.random() * 3) + 2;
+                    
+                    let p1 = Math.floor(Math.random() * 3) + 1; // 1, 2 of 3
+                    let p2;
+                    if (Math.random() < 0.7) {
+                        do {
+                            p2 = Math.floor(Math.random() * 4) + 1;
+                        } while (p2 === p1);
+                    } else {
+                        p2 = p1;
+                    }
+                    
+                    qSpans.push(
+                        `<span>${fmtQuestionCoeff(c1)}${termVar}${p1 > 1 ? `<sup>${p1}</sup>` : ""}</span>`,
+                        `<span>&sdot;</span>`,
+                        `<span>${fmtQuestionCoeff(c2)}${termVar}${p2 > 1 ? `<sup>${p2}</sup>` : ""}</span>`
+                    );
+                    coeffs[p1 + p2] = c1 * c2;
+                    problem.partsMeta = { c1: c1, c2: c2, p1: p1, p2: p2, targetPower: p1 + p2, targetCoeff: c1 * c2 };
+                    problem.hint = "Bij vermenigvuldigen doe je de getallen keer elkaar en tel je de exponenten (machten) bij elkaar op.";
+                } else {
+                    problem.type = "pure_optelling";
+                    let c1 = Math.floor(Math.random() * 6) + 5; 
+                    let c2 = Math.floor(Math.random() * 3) + 1; 
+                    let c3 = Math.floor(Math.random() * 2) + 1; 
+                    
+                    qSpans.push(
+                        `<span>${fmtQuestionCoeff(c1)}${termVar}<sup>2</sup></span>`,
+                        `<span>-</span>`,
+                        `<span>${fmtQuestionCoeff(c2)}${termVar}<sup>2</sup></span>`,
+                        `<span>-</span>`,
+                        `<span>${fmtQuestionCoeff(c3)}${termVar}<sup>2</sup></span>`
+                    );
+                    coeffs[2] = c1 - c2 - c3;
+                    problem.partsMeta = { startCoeffs: [c1, -c2, -c3], targetCoeff: c1 - c2 - c3, power: 2 };
+                    problem.hint = "Neem de gelijksoortige termen samen door de getallen voor de letters van elkaar af te trekken.";
+                }
             }
-            else { // Meer termen (5 stuks)
-                const c1 = 2, c2 = 3, c3 = 4;
-                problem.question = `<span>${targetVar}</span><span>=</span><span>${c1}${termVar}</span><span>&sdot;</span><span>${c2}${termVar}</span><span>+</span><span>${c3}${termVar}<sup>2</sup></span><span>-</span><span>${termVar}<sup>2</sup></span>`;
-                problem.answer = `${targetVar}=${(c1*c2)+c3-1}${termVar}^2`;
-                problem.hint = "Herleid de formule door eerst te vermenigvuldigen en daarna de gelijksoortige termen samen te voegen.";
+            else if (rand < 65) {
+                // --- TYPE 2: Precies 3 termen in het antwoord (40% kans) ---
+                problem.type = "drie_termen_mix";
+                let c1 = Math.floor(Math.random() * 5) + 2; 
+                let c2 = Math.floor(Math.random() * 5) + 2; 
+                let c3 = Math.floor(Math.random() * 5) + 2; 
+                let c4 = Math.floor(Math.random() * 3) + 1; 
+                let c5 = Math.floor(Math.random() * 9) + 2; 
+
+                qSpans.push(
+                    `<span>${fmtQuestionCoeff(c1)}${termVar}<sup>2</sup></span>`,
+                    `<span>+</span>`,
+                    `<span>${fmtQuestionCoeff(c2)}${termVar}</span>`,
+                    `<span>+</span>`,
+                    `<span>${fmtQuestionCoeff(c3)}${termVar}<sup>2</sup></span>`,
+                    `<span>-</span>`,
+                    `<span>${fmtQuestionCoeff(c4)}${termVar}</span>`,
+                    `<span>+</span>`,
+                    `<span>${c5}</span>`
+                );
+
+                coeffs[2] = c1 + c3;
+                coeffs[1] = c2 - c4;
+                coeffs[0] = c5;
+                problem.partsMeta = { term2Coeffs: [c1, c3], term1Coeffs: [c2, -c4], constant: c5 };
+                problem.hint = "Groepeer de termen: voeg de kwadraten samen, voeg de losse letters samen, en laat het losse getal staan.";
+            }
+            else {
+                // --- TYPE 3: Precies 2 termen in het antwoord (35% kans) ---
+                if (Math.random() < 0.5) {
+                    problem.type = "vermenigvuldig_en_optel";
+                    let c1 = Math.floor(Math.random() * 4) + 2;
+                    let c2 = Math.floor(Math.random() * 3) + 2;
+                    let c3 = Math.floor(Math.random() * 6) + 2;
+                    
+                    let p1 = Math.floor(Math.random() * 2) + 1; 
+                    let p2;
+                    if (Math.random() < 0.7) {
+                        do {
+                            p2 = Math.floor(Math.random() * 3) + 1;
+                        } while (p2 === p1);
+                    } else {
+                        p2 = p1;
+                    }
+                    
+                    let pResult = p1 + p2;
+                    let pAdded;
+                    do {
+                        pAdded = Math.floor(Math.random() * 3) + 1;
+                    } while (pAdded === pResult);
+                    
+                    qSpans.push(
+                        `<span>${fmtQuestionCoeff(c1)}${termVar}${p1 > 1 ? `<sup>${p1}</sup>` : ""}</span>`,
+                        `<span>&sdot;</span>`,
+                        `<span>${fmtQuestionCoeff(c2)}${termVar}${p2 > 1 ? `<sup>${p2}</sup>` : ""}</span>`,
+                        `<span>+</span>`,
+                        `<span>${fmtQuestionCoeff(c3)}${termVar}${pAdded > 1 ? `<sup>${pAdded}</sup>` : ""}</span>`
+                    );
+                    coeffs[pResult] = c1 * c2;
+                    coeffs[pAdded] = c3;
+                    problem.partsMeta = { multC1: c1, multC2: c2, multP1: p1, multP2: p2, targetMultCoeff: c1 * c2, targetMultPower: p1 + p2, addedCoeff: c3, addedPower: pAdded };
+                    problem.hint = "Let op de rekenvolgorde: eerst de vermenigvuldiging uitrekenen (getallen vermenigvuldigen, exponenten optellen), daarna pas kijken of je kunt optellen.";
+                } else {
+                    problem.type = "twee_termen_optelling";
+                    let c1 = Math.floor(Math.random() * 6) + 4;
+                    let c2 = Math.floor(Math.random() * 5) + 2;
+                    let c3 = Math.floor(Math.random() * 3) + 1;
+                    
+                    qSpans.push(
+                        `<span>${fmtQuestionCoeff(c1)}${termVar}<sup>2</sup></span>`,
+                        `<span>-</span>`,
+                        `<span>${fmtQuestionCoeff(c2)}${termVar}</span>`,
+                        `<span>-</span>`,
+                        `<span>${fmtQuestionCoeff(c3)}${termVar}<sup>2</sup></span>`
+                    );
+                    coeffs[2] = c1 - c3;
+                    coeffs[1] = -c2;
+                    problem.partsMeta = { term2Coeffs: [c1, -c3], term1Coeffs: [-c2] };
+                    problem.hint = "Neem de kwadraten samen. Let op: je kunt een kwadraat en een gewone letter niet bij elkaar optellen.";
+                }
             }
 
+            problem.question = qSpans.join("");
+            problem.answer = getCanonicalString(targetVar, termVar, coeffs);
+            problem.coeffs = coeffs;
             return problem;
         }
 
         function normalize(str) {
             return str.replace(/\s+/g, '').toLowerCase().replace('·', '*').replace('⋅', '*').replace(',', '.');
+        }
+
+        // --- DE NIEUWE GEAVANCEERDE FOUTENANALYSE ---
+        function analyzeError(userExpression, correctCoeffs, targetVar, termVar, problem) {
+            const userCoeffs = getPolynomialCoefficients(userExpression, termVar);
+            
+            // Fout 1: Ongeldige invoer / parserfout
+            if (!userCoeffs) {
+                return {
+                    title: "Invoer niet leesbaar",
+                    text: "We konden je antwoord wiskundig niet begrijpen. Zorg dat je alleen getallen, letters en eventueel een dakje (^) voor machten gebruikt."
+                };
+            }
+
+            // Fout 2: Verkeerde letters/variabelen gebruikt
+            // Controleer of de ingevoerde expressie andere letters bevat dan de opgave-variabele
+            const containsWrongLetters = /[a-z]/g.test(userExpression.replace(new RegExp(termVar, 'g'), ''));
+            if (containsWrongLetters) {
+                return {
+                    title: "Verkeerde letter gebruikt",
+                    text: `Let goed op de letters in de opgave! Je moet rekenen met de letter <code class="bg-orange-200 px-1 rounded font-bold">${termVar}</code>.`
+                };
+            }
+
+            // Aantal ingevoerde termen bepalen
+            const userTermsCount = userExpression.replace(/-/g, '+-').split('+').filter(t => t !== "").length;
+            const correctTermsCount = Object.values(correctCoeffs).filter(v => v !== 0).length;
+
+            // Fout 3: Wel correct berekend, maar vergeten samen te voegen (Niet volledig herleid)
+            let mathematicallyEquivalent = true;
+            const allPowers = new Set([...Object.keys(userCoeffs), ...Object.keys(correctCoeffs)].map(Number));
+            for (let power of allPowers) {
+                if ((userCoeffs[power] || 0) !== (correctCoeffs[power] || 0)) {
+                    mathematicallyEquivalent = false;
+                }
+            }
+
+            if (mathematicallyEquivalent && userTermsCount > correctTermsCount) {
+                return {
+                    title: "Niet ver genoeg herleid",
+                    text: "Je berekening klopt, maar je kunt de formule nóg korter schrijven door de gelijksoortige termen samen te voegen tot één term."
+                };
+            }
+
+            // Fout 4: Specifieke analyse per somtype
+            const meta = problem.partsMeta;
+
+            if (problem.type === "pure_vermenigvuldiging") {
+                // We verwachten één term van de vorm: targetCoeff * termVar^targetPower
+                // Kijk wat de leerling heeft ingevuld
+                const powersPresent = Object.keys(userCoeffs).filter(p => userCoeffs[p] !== 0).map(Number);
+                if (powersPresent.length === 1) {
+                    const userPower = powersPresent[0];
+                    const userCoeff = userCoeffs[userPower];
+
+                    // Subfout A: Vermenigvuldigfout met de exponenten (bijv. vermenigvuldigd in plaats van opgeteld)
+                    if (userPower === meta.p1 * meta.p2 && userPower !== meta.targetPower) {
+                        return {
+                            title: "Fout met de machten",
+                            text: `Bij het vermenigvuldigen van machten moet je de exponenten <strong>optellen</strong> (dus ${meta.p1} + ${meta.p2}), niet vermenigvuldigen!`
+                        };
+                    }
+                    if (userPower !== meta.targetPower) {
+                        return {
+                            title: "Fout met de exponenten",
+                            text: `Bij vermenigvuldigen tel je de exponenten bij elkaar op: ${termVar}${meta.p1 > 1 ? `<sup>${meta.p1}</sup>` : ""} &sdot; ${termVar}${meta.p2 > 1 ? `<sup>${meta.p2}</sup>` : ""} wordt ${termVar}<sup>${meta.p1} + ${meta.p2}</sup>.`
+                        };
+                    }
+                    // Subfout B: Getallen vermenigvuldigfout
+                    if (userCoeff !== meta.targetCoeff) {
+                        return {
+                            title: "Vermenigvuldigfout",
+                            text: `Je hebt de getallen voor de letters niet correct vermenigvuldigd. Bereken opnieuw: ${meta.c1} &times; ${meta.c2}.`
+                        };
+                    }
+                }
+            }
+
+            if (problem.type === "vermenigvuldig_en_optel") {
+                // Analyseer of ze de vermenigvuldiging eerst hebben gedaan
+                // Het product moet zijn: targetMultCoeff * termVar^targetMultPower
+                const multCoeffCorrect = userCoeffs[meta.targetMultPower] === meta.targetMultCoeff;
+                const addedCoeffCorrect = userCoeffs[meta.addedPower] === meta.addedCoeff;
+
+                // Als ze geprobeerd hebben alles in één keer samen te voegen tot één term (terwijl de exponenten ongelijk zijn)
+                if (userTermsCount === 1) {
+                    return {
+                        title: "Ongelijksoortige termen samengevoegd",
+                        text: `Let op! Na het vermenigvuldigen krijg je termen met <strong>verschillende exponenten</strong>. Je mag termen met verschillende machten (zoals ${termVar}<sup>${meta.targetMultPower}</sup> en ${termVar}<sup>${meta.addedPower}</sup>) <strong>niet</strong> bij elkaar optellen!`
+                    };
+                }
+
+                // Als de vermenigvuldiging op zichzelf fout is gegaan
+                if (!multCoeffCorrect) {
+                    // Check of ze getallen hebben opgeteld in plaats van vermenigvuldigd
+                    const userMultTermCoeff = userCoeffs[meta.targetMultPower] || 0;
+                    if (userMultTermCoeff === (meta.multC1 + meta.multC2)) {
+                        return {
+                            title: "Rekenvolgorde / Bewerking fout",
+                            text: `Bij het vermenigvuldigingsdeel moet je de coëfficiënten ${meta.multC1} en ${meta.multC2} met elkaar <strong>vermenigvuldigen</strong>, niet optellen.`
+                        };
+                    }
+                    return {
+                        title: "Fout in het vermenigvuldigingsdeel",
+                        text: `Reken eerst het keerdeel ${meta.multC1}${termVar}${meta.multP1 > 1 ? `<sup>${meta.multP1}</sup>` : ""} &sdot; ${meta.multC2}${termVar}${meta.multP2 > 1 ? `<sup>${meta.multP2}</sup>` : ""} uit. Vermenigvuldig de getallen en tel de machten op.`
+                    };
+                }
+            }
+
+            if (problem.type === "pure_optelling" || problem.type === "twee_termen_optelling" || problem.type === "drie_termen_mix") {
+                // Check of ze ongelijksoortige termen bij elkaar hebben opgeteld (bijv. x^2 en x samengevoegd tot x^3 of een enkele term)
+                const userPowers = Object.keys(userCoeffs).filter(p => userCoeffs[p] !== 0).map(Number);
+                const correctPowers = Object.keys(correctCoeffs).filter(p => correctCoeffs[p] !== 0).map(Number);
+
+                if (userPowers.length < correctPowers.length) {
+                    return {
+                        title: "Ongelijksoortige termen opgeteld",
+                        text: `Let op: je mag alleen termen met <strong>exact dezelfde macht</strong> bij elkaar optellen of van elkaar aftrekken. Je kunt bijvoorbeeld ${termVar}<sup>2</sup> en ${termVar} niet zomaar samenvoegen!`
+                    };
+                }
+
+                // Als ze wel de juiste termen hebben geïdentificeerd, maar een optel/aftrekfout hebben gemaakt
+                for (let power of correctPowers) {
+                    const uVal = userCoeffs[power] || 0;
+                    const cVal = correctCoeffs[power] || 0;
+                    if (uVal !== cVal) {
+                        let powerName = power === 2 ? `de machten (${termVar}²)` : power === 1 ? `de losse letters (${termVar})` : "de losse getallen";
+                        return {
+                            title: "Rekenfout bij het samenvoegen",
+                            text: `Er zit een foutje in de berekening voor <strong>${powerName}</strong>. Kijk nog eens goed naar de plus- en mintekens die voor deze termen staan!`
+                        };
+                    }
+                }
+            }
+
+            if (problem.type === "kwadraten_getallen") {
+                // Check of ze de kwadraten correct hebben uitgerekend
+                const userConstant = userCoeffs[0] || 0;
+                const correctConstant = correctCoeffs[0] || 0;
+                
+                if (userConstant !== correctConstant) {
+                    // Check op de veelgemaakte fout: -6^2 ingevuld als +36 i.p.v. -36
+                    if (meta.b1_val < 0 && userConstant === Math.abs(meta.b1_val) + (meta.b2_val || 0)) {
+                        return {
+                            title: "Let op de min voor het kwadraat",
+                            text: "Pas op: een minteken vóór een getal met een kwadraat (zoals -5²) hoort er niet bij bij het kwadrateren. Dus -5² wordt -25, niet +25!"
+                        };
+                    }
+                    return {
+                        title: "Fout bij de losse getallen",
+                        text: "Je hebt de getallen met de kwadraten niet juist berekend of niet goed samengevoegd. Reken de kwadraten eerst los uit."
+                    };
+                }
+            }
+
+            // Generieke fall-back hint als er geen specifieke fout getriggerd wordt
+            return {
+                title: "Nog niet helemaal juist",
+                text: "Kijk nog eens kritisch naar je berekening. Let op de rekenvolgorde (eerst vermenigvuldigen, dan optellen/aftrekken) en neem alleen gelijksoortige termen samen."
+            };
         }
 
         function checkAnswer() {
@@ -293,31 +678,65 @@
             const user = normalize(raw);
             const correct = normalize(currentProblem.answer);
             const feedbackEl = document.getElementById('feedback');
+            const targetVar = currentProblem.target;
+            const termVar = currentProblem.termVar;
             
             if (user === "") return;
             feedbackEl.classList.remove('hidden');
 
-            // 1. Check op prefix
-            if (!user.includes('=')) {
-                feedbackEl.innerHTML = `<p class="text-orange-900 font-bold">Vergeet het begin niet!</p><p class="text-sm">Schrijf de hele formule, dus: <code class="bg-orange-200 px-1 rounded">${currentProblem.target} = ...</code></p>`;
-                feedbackEl.className = "mt-6 text-center p-6 rounded-2xl bg-[#fed7aa] border-2 border-orange-300 fade-in";
+            // 1. Check op prefix (y = ...)
+            if (!user.startsWith(targetVar + '=')) {
+                feedbackEl.innerHTML = `<p class="text-[#4c1d05] font-bold text-lg">Vergeet het begin niet!</p><p class="text-sm">Schrijf de hele formule op, beginnend met: <code class="bg-orange-200 px-1.5 py-0.5 rounded font-bold">${targetVar} = ...</code></p>`;
+                feedbackEl.className = "mt-6 text-center p-6 rounded-2xl bg-orange-100 border-2 border-orange-300 fade-in text-[#4c1d05]";
                 return;
             }
+
+            const userExpression = user.split('=')[1] || "";
+            const correctExpression = correct.split('=')[1] || "";
 
             // 2. Check op coëfficiënt 1
-            const hasExtraOne = /(?<![0-9])1[a-z]/.test(user);
+            const hasExtraOne = /(?<![0-9])1[a-z]/.test(userExpression);
             if (hasExtraOne) {
-                feedbackEl.innerHTML = `<p class="text-orange-900 font-bold">Bijna goed!</p><p class="text-sm">In de wiskunde schrijven we de coëfficiënt 1 niet op. Schrijf dus gewoon <code class="bg-orange-200 px-1 rounded">x</code> in plaats van <code class="bg-orange-200 px-1 rounded">1x</code>.</p>`;
-                feedbackEl.className = "mt-6 text-center p-6 rounded-2xl bg-orange-100 border-2 border-orange-300 fade-in";
+                feedbackEl.innerHTML = `<p class="text-[#4c1d05] font-bold text-lg">Bijna goed!</p><p class="text-sm">In de wiskunde schrijven we de coëfficiënt 1 niet op. Schrijf dus bijvoorbeeld <code class="bg-orange-200 px-1.5 py-0.5 rounded font-bold">${termVar}</code> in plaats van <code class="bg-orange-200 px-1.5 py-0.5 rounded font-bold">1${termVar}</code>.</p>`;
+                feedbackEl.className = "mt-6 text-center p-6 rounded-2xl bg-orange-100 border-2 border-orange-300 fade-in text-[#4c1d05]";
                 return;
             }
 
-            if (user === correct) {
+            // 3. Wiskundig controleren met parser
+            const userCoeffs = getPolynomialCoefficients(userExpression, termVar);
+            const correctCoeffs = currentProblem.coeffs;
+
+            if (!userCoeffs) {
+                feedbackEl.innerHTML = `<p class="text-red-900 font-bold text-lg">Invoer niet leesbaar</p><p class="text-sm text-stone-700">We konden je formule niet goed lezen. Gebruik bijvoorbeeld <code class="bg-red-200 px-1 rounded">x^2</code> voor een kwadraat.</p>`;
+                feedbackEl.className = "mt-6 text-center p-6 rounded-2xl bg-red-100 border-2 border-red-200 fade-in";
+                return;
+            }
+
+            let match = true;
+            const allPowers = new Set([...Object.keys(userCoeffs), ...Object.keys(correctCoeffs)].map(Number));
+            for (let power of allPowers) {
+                let uVal = userCoeffs[power] || 0;
+                let cVal = correctCoeffs[power] || 0;
+                if (uVal !== cVal) {
+                    match = false;
+                    break;
+                }
+            }
+
+            // Check of het aantal termen ook klopt (i.v.m. niet volledig herleid)
+            let userTermsCount = userExpression.replace(/-/g, '+-').split('+').filter(t => t !== "").length;
+            let correctTermsCount = Object.values(correctCoeffs).filter(v => v !== 0).length;
+            if (match && userTermsCount > correctTermsCount) {
+                match = false; // Trigger de foutenanalyse voor "Niet ver genoeg herleid"
+            }
+
+            if (match) {
+                // Volledig correct!
                 score++; streak++;
                 updateStats();
                 
                 feedbackEl.innerHTML = `<p class="text-emerald-800 font-bold text-xl">${compliments[Math.floor(Math.random()*compliments.length)]}</p>`;
-                feedbackEl.className = "mt-6 text-center p-6 rounded-2xl bg-emerald-100 border-2 border-emerald-200 fade-in";
+                feedbackEl.className = "mt-6 text-center p-6 rounded-2xl bg-emerald-100 border-2 border-emerald-200 fade-in text-emerald-900";
                 
                 document.getElementById('answer-input').disabled = true;
                 document.getElementById('auto-next-loader').style.width = "100%";
@@ -327,24 +746,14 @@
                 }, 1200);
 
             } else {
+                // Fout antwoord -> Start de diepe analyse
                 streak = 0;
                 updateStats();
 
-                // Slimme feedback bepaling
-                let dynamicHint = currentProblem.hint;
-                const userExpression = user.split('=')[1] || "";
-                
-                // Als er nog een '+' of '-' in het antwoord staat terwijl dat niet hoort (bij types 1, 2, 3 waar 1 term uitkomt)
-                if (currentProblem.answer.split(/[+-]/).length === 1 && userExpression.split(/[+-]/).length > 1) {
-                    dynamicHint = "Je kunt de termen nog verder samenvoegen tot één term.";
-                } 
-                // Als er nog een '*' in staat
-                else if (userExpression.includes('*')) {
-                    dynamicHint = "Vergeet niet om eerst de vermenigvuldiging uit te rekenen.";
-                }
+                const analysis = analyzeError(userExpression, correctCoeffs, targetVar, termVar, currentProblem);
 
-                feedbackEl.innerHTML = `<p class="text-red-900 font-bold">Nog niet helemaal...</p><p class="text-sm text-stone-700">${dynamicHint}</p>`;
-                feedbackEl.className = "mt-6 text-center p-6 rounded-2xl bg-red-100 border-2 border-red-200 fade-in";
+                feedbackEl.innerHTML = `<p class="text-red-900 font-bold text-lg">${analysis.title}</p><p class="text-sm text-stone-700 mt-1">${analysis.text}</p>`;
+                feedbackEl.className = "mt-6 text-center p-6 rounded-2xl bg-red-100 border-2 border-red-300 fade-in text-red-950";
                 
                 const input = document.querySelector('.input-container');
                 input.animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}], {duration: 200});
